@@ -1,21 +1,38 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+/* Accent faces, one per project art direction (titles only) */
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/courier-prime/latin-700.css";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
+/* Brand faces, used only inside the geste and Cirkles cards: each borrows its company's own site */
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource-variable/inter-tight/wght.css";
 
 @font-face {
-  font-family: "JetBrains Mono";
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-600.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
-  font-weight: 100 800;
-  src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD7OwGtT0rU.woff2") format("woff2");
 }
+
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: "JetBrains Mono", ui-monospace, monospace;
-  --font-sans: "JetBrains Mono", ui-monospace, monospace;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-heading: "Space Grotesk Variable", "Geist Variable", sans-serif;
+  --color-brand: #18181B;
+  --font-geste: "Instrument Sans Variable", "Geist Variable", sans-serif;
+  --font-cirkles: "Inter Tight Variable", "Geist Variable", sans-serif;
+  --font-cirkles-display: "Clash Display", "Inter Tight Variable", sans-serif;
+  --color-brand-deep: #22348F;
+  --color-band: #F5F5F4;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -59,7 +76,7 @@
 }
 
 :root {
-  --background: #FAF8F5;
+  --background: #FFFFFF;
   --foreground: #1a1a1a;
   --card: #ffffff;
   --card-foreground: #1a1a1a;
@@ -69,13 +86,13 @@
   --primary-foreground: #FAF8F5;
   --secondary: #f0ede8;
   --secondary-foreground: #3a3a3a;
-  --muted: #f0ede8;
-  --muted-foreground: #8a8580;
+  --muted: #F5F5F4;
+  --muted-foreground: #57534E;
   --accent: #f0ede8;
   --accent-foreground: #1a1a1a;
   --destructive: #cc2222;
-  --border: #e0ddd8;
-  --input: #e0ddd8;
+  --border: #E7E5E4;
+  --input: #E7E5E4;
   --ring: #c0bdb8;
   --chart-1: #1a1a1a;
   --chart-2: #555555;
@@ -97,11 +114,119 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-  }
   html {
-    @apply font-mono;
+    background-color: var(--background);
+  }
+  body {
+    @apply font-sans text-foreground antialiased;
+  }
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+}
+
+/* Margins outside the content column: diagonal hatching, crossed by one hairline at 64 px */
+@utility bg-hatch {
+  background-color: #F5F5F4;
+  background-image:
+    linear-gradient(#E7E5E4, #E7E5E4),
+    repeating-linear-gradient(-45deg, rgba(28, 25, 23, 0.06) 0, rgba(28, 25, 23, 0.06) 1px, transparent 1px, transparent 9px);
+  background-size: 100% 1px, auto;
+  background-position: 0 64px, 0 0;
+  background-repeat: no-repeat, repeat;
+}
+
+/* The content column: the same hairline, soft light falling on its top, a faint shadow on its edges */
+@utility bg-column {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(#E7E5E4, #E7E5E4),
+    linear-gradient(transparent, transparent);
+  background-size: 100% 1px, auto;
+  background-position: 0 64px, 0 0;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 48px rgba(28, 25, 23, 0.05);
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes line-in {
+  from { opacity: 0; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes grow {
+  from { width: 0; }
+}
+
+@keyframes type {
+  from { width: 0; }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion. CSS only (the home page ships without JS), scroll-driven   */
+/* where the browser supports it, and nothing at all for people who   */
+/* asked for less motion.                                              */
+/* ------------------------------------------------------------------ */
+
+@keyframes rail-sheen {
+  0% { translate: 0 0; }
+  100% { translate: 400% 0; }
+}
+
+@keyframes rail-draw {
+  from { scale: 0.08 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 48px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes hero-leave {
+  to { opacity: 0.25; translate: 0 -64px; scale: 0.97; filter: blur(2px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail-sheen {
+    animation: rail-sheen 4.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .rail-bar {
+      transform-origin: center;
+      animation: rail-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .hero-out {
+      animation: hero-leave linear both;
+      animation-timeline: view();
+      animation-range: exit 10% exit 100%;
+    }
   }
 }

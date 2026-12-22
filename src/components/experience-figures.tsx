@@ -4,7 +4,7 @@ import { LineFigure } from "@/components/line-figure"
 const round1 = (v: number) => Math.round(v * 10) / 10
 
 /* ------------------------------------------------------------------ */
-/* 1. Impact decomposition — temporary (concave) vs permanent (linear) */
+/* 1. Impact decomposition: temporary (concave) vs permanent (linear) */
 /* ------------------------------------------------------------------ */
 
 const PARTICIPATION = Array.from({ length: 21 }, (_, i) => round1(i * 1.25)) // % of ADV
@@ -22,7 +22,7 @@ const SIGMA = Array.from({ length: 17 }, (_, i) => round1(i * 0.5)) // bps of pr
 const cap = SIGMA.map((s) => round1(Math.max(4, 20 * Math.exp(-0.38 * Math.max(0, s - 2)))))
 
 /* ------------------------------------------------------------------ */
-/* 3. Implementation shortfall — baseline vs uncertainty-aware pacing  */
+/* 3. Implementation shortfall: baseline vs uncertainty-aware pacing  */
 /* ------------------------------------------------------------------ */
 
 const ORDER_SIZE = Array.from({ length: 12 }, (_, i) => 5 + i * 5) // % of ADV
@@ -30,10 +30,10 @@ const isBaseline = ORDER_SIZE.map((x) => round1(6 + 0.38 * x))
 const isPaced = ORDER_SIZE.map((x) => round1(6 + 0.38 * x - (0.3 + 0.046 * x)))
 
 const SCHEMATIC =
-  "Schematic: the curve shapes illustrate the mechanism, not desk data — bank output stays inside the bank. The headline figures quoted below each figure are the measured out-of-sample results."
+  "Schematic. The curve shapes show the mechanism, not desk data, because bank output stays inside the bank."
 
 /* ------------------------------------------------------------------ */
-/* Cirkles — an EBM decision trace for one scored company              */
+/* Cirkles: an EBM decision trace for one scored company              */
 /* ------------------------------------------------------------------ */
 
 const TRACE: Contribution[] = [
@@ -72,17 +72,17 @@ const TRACE: Contribution[] = [
 function CirklesFigures() {
   return (
     <div>
-      <h3 className="mb-6 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-foreground/45">
+      <h3 className="mb-6 font-mono text-xs font-bold text-muted-foreground">
         <span className="text-foreground/25">{">"}</span> How it works
       </h3>
 
       <ContributionFigure
         title="Every score decomposes into facts a compliance officer can challenge"
-        subtitle="An Explainable Boosting Machine is additive by construction: the score is the base rate plus one term per feature, so each contribution below is read straight off the model rather than approximated after the fact. Hover a row for the trace that produced it — that string is what ends up in the audit log, and what a declined applicant is entitled to hear."
+        subtitle="An Explainable Boosting Machine is additive by construction: the score is the base rate plus one term per feature, so each contribution below is read straight off the model rather than approximated after the fact. Hover a row to see the trace behind it. That string goes into the audit log, and it's what a declined applicant is entitled to hear."
         contributions={TRACE}
         baseScore={30}
         threshold={{ value: 50, label: "manual review" }}
-        note="Illustrative company, real feature set and real mechanism — client data stays with the client. The engine scores 35% more accurately than the incumbent it replaced, across 500,000+ company checks."
+        note="An illustrative company, with the real feature set and the real mechanism. Client data stays with the client."
       />
     </div>
   )
@@ -91,13 +91,13 @@ function CirklesFigures() {
 function CmCicFigures() {
   return (
     <div>
-      <h3 className="mb-6 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-foreground/45">
+      <h3 className="mb-6 font-mono text-xs font-bold text-muted-foreground">
         <span className="text-foreground/25">{">"}</span> How it works
       </h3>
 
       <LineFigure
-        title="1 — Impact splits in two, and only one half comes back"
-        subtitle="Temporary impact is the price you pay for demanding liquidity now; it decays after the order stops. Permanent impact is the part the market keeps. The model forecasts both from flow, and returns a posterior rather than a point — the band is what pays for the pacing rule in figure 2."
+        title="1. Impact splits in two, and only one half comes back"
+        subtitle="Temporary impact is the price you pay for demanding liquidity now; it decays after the order stops. Permanent impact is the part the market keeps. The model forecasts both from flow, and returns a posterior rather than a point. That band is what the pacing rule in figure 2 runs on."
         xs={PARTICIPATION}
         xTicks={[0, 5, 10, 15, 20, 25]}
         yTicks={[0, 5, 10, 15, 20]}
@@ -108,11 +108,11 @@ function CmCicFigures() {
           { id: "permanent", label: "Permanent", values: permanent, tone: "muted", dashed: true },
         ]}
         band={{ label: "90% credible", lower: tempLower, upper: tempUpper }}
-        note={`Bayesian neural network, 4 years of equity and fixed-income flow. Out-of-sample R² 0.68, MAE 1.4 bps, NLL 25% below deterministic baselines. ${SCHEMATIC}`}
+        note={`Bayesian neural network, four years of equity and fixed-income flow. ${SCHEMATIC}`}
       />
 
       <LineFigure
-        title="2 — The width of the posterior is the control signal"
+        title="2. The width of the posterior is the control signal"
         subtitle="A point forecast can only tell the scheduler what impact to expect. A posterior also tells it how much it does not know. Below the threshold the model is confident and the schedule runs at its normal cap; above it, epistemic uncertainty curtails participation until the order is paced back into the range the model was actually trained on."
         xs={SIGMA}
         xTicks={[0, 2, 4, 6, 8]}
@@ -126,8 +126,8 @@ function CmCicFigures() {
       />
 
       <LineFigure
-        title="3 — What that buys, in basis points"
-        subtitle="Implementation shortfall against arrival price, baseline schedule versus the uncertainty-aware one. The two agree on small orders — there is nothing to curtail. The gap opens on large meta-orders, which is exactly where the posterior is widest and the baseline overtrades."
+        title="3. What that buys, in basis points"
+        subtitle="Implementation shortfall against arrival price, baseline schedule versus the uncertainty-aware one. The two agree on small orders, where there's nothing to cut. The gap opens on large meta-orders, which is exactly where the posterior is widest and the baseline overtrades."
         xs={ORDER_SIZE}
         xTicks={[10, 20, 30, 40, 50, 60]}
         yTicks={[0, 10, 20, 30]}
@@ -138,13 +138,60 @@ function CmCicFigures() {
           { id: "paced", label: "Uncertainty-aware", values: isPaced, tone: "ink" },
         ]}
         gap={{ index: 9, label: "−2.6 bps" }}
-        note={`Mean saving 1.8 bps across large meta-orders. Shipped as production Python the desk runs daily, not a notebook. ${SCHEMATIC}`}
+        note={`Shipped as production Python the desk runs daily. ${SCHEMATIC}`}
       />
     </div>
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* geste: from a listing to a card, in geste.dev's own dress          */
+/* ------------------------------------------------------------------ */
+
+const GESTE_FLOW = [
+  { title: "Marketplace", text: "Sends a listing through the API, with a test or live key." },
+  { title: "API", text: "FastAPI, strict validation, usage records. EU region, no public IP." },
+  { title: "Isolated engine", text: "Read-only container pinned by digest. Files come in through short-lived signed links." },
+  { title: "Human review", text: "A person reads every finding before anything is published." },
+  { title: "Signed webhook", text: "HMAC-signed, so the marketplace knows the card is really from geste." },
+  { title: "Card on the listing", text: "Declared versus measured, each finding down to the file, episode and second." },
+]
+
+function GesteFigures() {
+  return (
+    <div className="mb-10">
+      <h3 className="mb-6 font-mono text-xs font-bold text-muted-foreground">
+        <span className="text-foreground/25">{">"}</span> How it works
+      </h3>
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {GESTE_FLOW.map((step, i) => (
+          <li
+            key={step.title}
+            className="relative rounded-[14px] border border-[#E4DFD0] bg-[#FBFAF5] p-4 text-[#14130C]"
+          >
+            <p className="flex items-center justify-between font-mono text-[11px] text-[#62615A]">
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {i === 2 ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4DFD0] px-2 py-0.5 text-[10px] tracking-[0.1em]">
+                  <span aria-hidden className="size-1.5 border border-[#14130C] bg-[#C7EF30]" />
+                  ISOLATED
+                </span>
+              ) : null}
+            </p>
+            <p className="mt-2 text-[16px] font-semibold tracking-[-0.02em]">{step.title}</p>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-[#62615A]">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 font-mono text-[11px] text-[#62615A]">
+        One run, left to right. The customer&rsquo;s files never outlive the check, and signed URLs never reach a log.
+      </p>
+    </div>
+  )
+}
+
 export function ExperienceFigures({ slug }: { slug: string }) {
+  if (slug === "geste") return <GesteFigures />
   if (slug === "cirkles") return <CirklesFigures />
   if (slug === "cm-cic") return <CmCicFigures />
   return null

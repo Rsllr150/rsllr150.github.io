@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 
 type Props = {
   caption: string
-  /** Resolved URL — if missing, the card is not rendered. */
+  /** Resolved URL: if missing, the card is not rendered. */
   src: string
   className?: string
 }

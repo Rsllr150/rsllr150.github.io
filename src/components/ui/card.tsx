@@ -10,7 +10,7 @@ function Card({
     <div
       data-slot="card"
       className={cn(
-        "group/card flex min-w-0 flex-col gap-4 overflow-hidden rounded-none border border-border bg-card p-4 text-sm text-card-foreground shadow-none transition-all duration-200 hover:border-foreground/20 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.08)]",
+        "group/card flex min-w-0 flex-col gap-4 overflow-hidden rounded-none border border-border bg-card p-4 text-sm text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow] duration-200 hover:border-foreground/20 hover:shadow-[0_1px_2px_rgba(0,0,0,0.05),0_10px_28px_rgba(0,0,0,0.07)]",
         className
       )}
       {...props}
@@ -32,7 +32,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("text-sm font-bold uppercase tracking-widest text-foreground", className)}
+      className={cn("font-mono text-sm font-bold text-foreground", className)}
       {...props}
     />
   )

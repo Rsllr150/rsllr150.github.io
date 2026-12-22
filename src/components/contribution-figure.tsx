@@ -5,7 +5,7 @@ export type Contribution = {
   feature: string
   /** Signed contribution in score points. Positive raises risk. */
   value: number
-  /** The trace itself — the fact a compliance officer reads. */
+  /** The trace itself: the fact a compliance officer reads. */
   evidence: string
 }
 
@@ -57,13 +57,13 @@ export function ContributionFigure({ title, subtitle, contributions, baseScore, 
       {subtitle ? <p className="mb-3 max-w-prose text-xs leading-relaxed text-muted-foreground">{subtitle}</p> : null}
 
       <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
           <svg width="14" height="10" aria-hidden className="shrink-0">
             <rect x="0" y="1" width="14" height="8" className="fill-foreground" />
           </svg>
           Raises risk
         </span>
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
           <svg width="14" height="10" aria-hidden className="shrink-0">
             <rect x="0" y="1" width="14" height="8" className="fill-foreground/40" />
           </svg>
@@ -115,7 +115,7 @@ export function ContributionFigure({ title, subtitle, contributions, baseScore, 
         <p className="font-mono text-[11px] leading-relaxed">
           <span className="text-muted-foreground">trace &rsaquo;</span>{" "}
           {hover === null ? (
-            <span className="text-muted-foreground/70">hover a row to read the evidence behind its contribution</span>
+            <span className="text-muted-foreground">hover a row to read the evidence behind its contribution</span>
           ) : (
             <span className="text-foreground">{contributions[hover].evidence}</span>
           )}
@@ -134,7 +134,7 @@ export function ContributionFigure({ title, subtitle, contributions, baseScore, 
       </div>
 
       <details className="mt-2">
-        <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
+        <summary className="cursor-pointer font-mono text-xs text-muted-foreground hover:text-foreground">
           Data
         </summary>
         <div className="mt-2 overflow-x-auto border border-border">

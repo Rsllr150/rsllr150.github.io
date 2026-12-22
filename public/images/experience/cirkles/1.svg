@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="t d" font-family="Lato,'Helvetica Neue',Helvetica,Arial,sans-serif">
+<title id="t">Cirkles — from loan file to score, with the reason attached</title>
+<desc id="d">Schematic. A loan file goes through three kinds of checks: document forensics (PDF internals, payslip arithmetic), 76 declarative rules with an Explainable Boosting Machine, and corporate registries and OSINT sources. The output is a score with a per-feature decision trace a compliance officer can audit. 500k+ companies scored, +35% accuracy versus the incumbent, 20+ tenants in production; on a client audit of 57 payslips, forensics alone caught 5 of 7 known forgeries with zero false positives.</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#272529"/></marker>
+  <style>
+    .serif{font-family:'Libre Baskerville',Baskerville,Georgia,serif}
+    .eye{font-size:15px;font-weight:700;fill:#272529}
+    .box{fill:#FFFFFF;stroke:#DCD6D1;stroke-width:1}
+    .bt{font-size:21px;font-weight:600;fill:#272529}
+    .bs{font-size:14px;fill:#5E5E5E}
+    .num{font-size:13px;font-weight:700;fill:#CF2014}
+    .ct{font-size:14px;font-weight:700;fill:#272529}
+    .k{font-weight:700;fill:#272529}
+  </style>
+</defs>
+<rect width="1200" height="620" fill="#F7F4F2"/>
+<line x1="60" y1="66" x2="104" y2="66" stroke="#272529" stroke-width="1.4"/>
+<text x="120" y="71" class="eye">Cirkles, fraud scoring</text>
+<text x="60" y="128" font-size="38" font-weight="400" fill="#272529">From a loan file to a score</text>
+<text x="1140" y="71" text-anchor="end" font-size="12" fill="#5E5E5E" >Schematic</text>
+
+<g transform="translate(60 176)">
+  <rect class="box" width="236" height="210"/><rect width="236" height="4" fill="#CF2014"/>
+  <text x="22" y="40" class="num">01</text>
+  <text x="22" y="76" class="bt">Loan file</text>
+  <text x="22" y="106" class="bs">documents</text>
+  <text x="22" y="128" class="bs">+ applicant company</text>
+</g>
+<g transform="translate(336 176)">
+  <rect class="box" width="440" height="210"/><rect width="440" height="4" fill="#272529"/>
+  <text x="22" y="40" class="num">02</text>
+  <text x="22" y="76" class="bt">Checks</text>
+  <line x1="22" y1="94" x2="418" y2="94" stroke="#DCD6D1"/>
+  <text x="22" y="122" class="ct">Forensics</text>
+  <text x="150" y="122" class="bs">PDF internals · payslip arithmetic</text>
+  <text x="22" y="156" class="ct">Rules</text>
+  <text x="150" y="156" class="bs"><tspan class="k">76</tspan> declarative rules + EBM</text>
+  <text x="22" y="190" class="ct">Registries</text>
+  <text x="150" y="190" class="bs">corporate registries · OSINT</text>
+</g>
+<g transform="translate(816 176)">
+  <rect class="box" width="324" height="210"/><rect width="324" height="4" fill="#272529"/>
+  <text x="22" y="40" class="num">03</text>
+  <text x="22" y="76" class="bt">Score</text>
+  <text x="22" y="106" class="bs">with a decision trace,</text>
+  <text x="22" y="128" class="bs">feature by feature</text>
+  <text x="22" y="158" class="bs"><tspan class="k">+35%</tspan> accuracy vs incumbent</text>
+</g>
+<g stroke="#272529" stroke-width="1.4" marker-end="url(#ar)"><line x1="298" y1="281" x2="332" y2="281"/><line x1="778" y1="281" x2="812" y2="281"/></g>
+
+<rect x="60" y="420" width="1080" height="150" fill="#003D39"/>
+<line x1="92" y1="458" x2="124" y2="458" stroke="#B9D3B9" stroke-width="1.2"/>
+<text x="136" y="463" font-size="13" font-weight="700" fill="#B9D3B9">Explainable by construction</text>
+<text x="92" y="508" font-size="26" font-weight="300" fill="#FFFFFF">Every point of risk traces back to a fact compliance can read</text>
+<text x="92" y="545" font-size="14" fill="#B9D3B9">500k+ companies scored · 20+ tenants · forensics: 5 of 7 known forgeries caught on a 57-payslip audit, 0 false positives</text>
+</svg>

@@ -46,7 +46,7 @@ export function ProjectDownloadLinks({
           variant="outline"
           size={buttonSize}
           className="rounded-none"
-          render={<a {...assetAnchorProps(paper)} />}
+          nativeButton={false} render={<a {...assetAnchorProps(paper)} />}
         >
           Paper (PDF)
         </Button>
@@ -56,7 +56,7 @@ export function ProjectDownloadLinks({
           variant="outline"
           size={buttonSize}
           className="rounded-none"
-          render={<a {...assetAnchorProps(poster)} />}
+          nativeButton={false} render={<a {...assetAnchorProps(poster)} />}
         >
           Slides (PDF)
         </Button>
@@ -66,7 +66,7 @@ export function ProjectDownloadLinks({
           variant="outline"
           size={buttonSize}
           className="rounded-none"
-          render={<a href={repo} target="_blank" rel="noopener noreferrer" />}
+          nativeButton={false} render={<a href={repo} target="_blank" rel="noopener noreferrer" />}
         >
           GitHub
         </Button>

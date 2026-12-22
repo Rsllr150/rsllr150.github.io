@@ -134,7 +134,7 @@ export function LineFigure({
       {series.length > 1 ? (
         <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           {series.map((s) => (
-            <span key={s.id} className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            <span key={s.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
               <svg width="18" height="6" aria-hidden className="shrink-0">
                 <line
                   x1="0"
@@ -151,7 +151,7 @@ export function LineFigure({
             </span>
           ))}
           {band ? (
-            <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
               <svg width="18" height="8" aria-hidden className="shrink-0">
                 <rect x="0" y="0" width="18" height="8" className="fill-foreground/15" />
               </svg>
@@ -334,7 +334,7 @@ export function LineFigure({
               className="pointer-events-none absolute top-1 z-10 -translate-x-1/2 border border-border bg-background px-2 py-1.5 shadow-sm"
               style={{ left: `${Math.min(88, Math.max(12, hoverPct))}%` }}
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+              <p className="font-mono text-xs text-muted-foreground">
                 {fmt(xs[hover])} {xUnit}
               </p>
               {series.map((s) => (
@@ -353,7 +353,7 @@ export function LineFigure({
       </div>
 
       <details className="mt-2">
-        <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
+        <summary className="cursor-pointer font-mono text-xs text-muted-foreground hover:text-foreground">
           Data
         </summary>
         <div className="mt-2 overflow-x-auto border border-border">

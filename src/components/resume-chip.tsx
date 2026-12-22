@@ -11,7 +11,7 @@ export function ResumeChip({ className }: { className?: string }) {
       rel="noopener noreferrer"
       className={cn(
         "inline-flex shrink-0 items-center gap-1.5 border border-border bg-background/70 px-2.5 py-1",
-        "font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/60 no-underline",
+        "font-mono text-xs font-bold text-foreground/60 no-underline",
         "transition-colors hover:border-foreground/40 hover:text-foreground",
         className,
       )}

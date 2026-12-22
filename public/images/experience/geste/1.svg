@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="t d" font-family="Lato,'Helvetica Neue',Helvetica,Arial,sans-serif">
+<title id="t">geste — from the Hub to a report</title>
+<desc id="d">Schematic. Robot-learning datasets on the Hugging Face Hub and robot-data marketplaces are indexed (87,755 LeRobot datasets, 311 TB), then run through three checks: exact duplicates (at least 16% of the bytes are copies, 3,149 datasets sit inside another), dead signals (449 datasets from 108 organizations with an action or state field carrying no signal), and episodes (11,833 episodes in 8 minutes on one CPU). The result is a report; in a marketplace pilot, 5 of 5 findings in the first report were confirmed. Hugging Face's LeRobot team invited geste to build the centralized dataset checker for its FineRobotics corpus.</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#272529"/></marker>
+  <style>
+    .serif{font-family:'Libre Baskerville',Baskerville,Georgia,serif}
+    .eye{font-size:15px;font-weight:700;fill:#272529}
+    .box{fill:#FFFFFF;stroke:#DCD6D1;stroke-width:1}
+    .bt{font-size:21px;font-weight:600;fill:#272529}
+    .bs{font-size:14px;fill:#5E5E5E}
+    .num{font-size:13px;font-weight:700;fill:#CF2014}
+    .ct{font-size:14px;font-weight:700;fill:#272529}
+    .k{font-weight:700;fill:#272529}
+  </style>
+</defs>
+<rect width="1200" height="620" fill="#F7F4F2"/>
+<line x1="60" y1="66" x2="104" y2="66" stroke="#272529" stroke-width="1.4"/>
+<text x="120" y="71" class="eye">geste, robot-learning data</text>
+<text x="60" y="128" font-size="38" font-weight="400" fill="#272529">From the Hub to a report</text>
+<text x="1140" y="71" text-anchor="end" font-size="12" fill="#5E5E5E" >Schematic</text>
+
+<g transform="translate(60 176)">
+  <rect class="box" width="210" height="210"/><rect width="210" height="4" fill="#CF2014"/>
+  <text x="22" y="40" class="num">01</text>
+  <text x="22" y="76" class="bt">Hub</text>
+  <text x="22" y="106" class="bs">Hugging Face Hub</text>
+  <text x="22" y="128" class="bs">+ robot-data</text>
+  <text x="22" y="150" class="bs">marketplaces</text>
+</g>
+<g transform="translate(300 176)">
+  <rect class="box" width="210" height="210"/><rect width="210" height="4" fill="#272529"/>
+  <text x="22" y="40" class="num">02</text>
+  <text x="22" y="76" class="bt">Index</text>
+  <text x="22" y="106" class="bs"><tspan class="k">87,755</tspan> LeRobot</text>
+  <text x="22" y="128" class="bs">datasets</text>
+  <text x="22" y="158" class="bs"><tspan class="k">311 TB</tspan> scanned</text>
+</g>
+<g transform="translate(540 176)">
+  <rect class="box" width="360" height="210"/><rect width="360" height="4" fill="#272529"/>
+  <text x="22" y="40" class="num">03</text>
+  <text x="22" y="76" class="bt">Checks</text>
+  <line x1="22" y1="94" x2="338" y2="94" stroke="#DCD6D1"/>
+  <text x="22" y="118" class="ct">Dedup</text>
+  <text x="140" y="118" class="bs"><tspan class="k">≥16%</tspan> of bytes are copies</text>
+  <text x="140" y="138" class="bs"><tspan class="k">3,149</tspan> inside another</text>
+  <text x="22" y="166" class="ct">Dead signal</text>
+  <text x="140" y="166" class="bs"><tspan class="k">449</tspan> datasets · <tspan class="k">108</tspan> orgs</text>
+  <text x="22" y="194" class="ct">Episodes</text>
+  <text x="140" y="194" class="bs"><tspan class="k">11,833</tspan> in 8 min, one CPU</text>
+</g>
+<g transform="translate(930 176)">
+  <rect class="box" width="210" height="210"/><rect width="210" height="4" fill="#272529"/>
+  <text x="22" y="40" class="num">04</text>
+  <text x="22" y="76" class="bt">Report</text>
+  <text x="22" y="106" class="bs">marketplace pilot</text>
+  <text x="22" y="136" class="bs"><tspan class="k">5/5</tspan> findings</text>
+  <text x="22" y="158" class="bs">confirmed</text>
+</g>
+<g stroke="#272529" stroke-width="1.4" marker-end="url(#ar)"><line x1="272" y1="281" x2="296" y2="281"/><line x1="512" y1="281" x2="536" y2="281"/><line x1="902" y1="281" x2="926" y2="281"/></g>
+
+<rect x="60" y="420" width="1080" height="150" fill="#003D39"/>
+<line x1="92" y1="458" x2="124" y2="458" stroke="#B9D3B9" stroke-width="1.2"/>
+<text x="136" y="463" font-size="13" font-weight="700" fill="#B9D3B9">Invited by Hugging Face's LeRobot team</text>
+<text x="92" y="508" font-size="26" font-weight="300" fill="#FFFFFF">The centralized dataset checker for FineRobotics</text>
+<text x="92" y="545" font-size="14" fill="#B9D3B9">16 open-source tools benchmarked · 240 Hub datasets reviewed · 107 alerts checked by hand</text>
+</svg>
